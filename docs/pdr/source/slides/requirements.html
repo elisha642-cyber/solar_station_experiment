@@ -1,0 +1,19 @@
+<section id="requirements">
+<div class="head">
+<p class="eyebrow">Requirements</p>
+<h2>Nine requirements, each with a test</h2>
+</div>
+<table class="tbl small-t">
+<tr><th style="width:8%">ID</th><th style="width:62%">Requirement</th><th style="width:30%">Verified by</th></tr>
+<tr><td>R1</td><td>Measure available power (I-V sweep of a twin panel) every ≤ 5 min, ≥ 100 points, ≤ 10 s per sweep</td><td>Bench test with resistors</td></tr>
+<tr><td>R2</td><td>Voltage and current accuracy ≤ ±2% after calibration</td><td>Calibration vs UT139C</td></tr>
+<tr><td>R3</td><td>Panel B temperature ±0.5 °C (one DS18B20); room air ±0.3 °C</td><td>Sensors side by side</td></tr>
+<tr><td>R4</td><td>Light level logged at 1 Hz; sweep rejected if light changes &gt; 2% during it</td><td>Firmware log check</td></tr>
+<tr><td>R5</td><td>Room 18–30 °C (set by the AC) and light 10–100% behind the window</td><td>Test matrix coverage</td></tr>
+<tr><td>R6</td><td>Log unattended ≥ 24 h with ≤ 1% missing samples</td><td>24 h dry run</td></tr>
+<tr><td>R7</td><td>Timestamps within ±1 s of real time</td><td>NTP check</td></tr>
+<tr><td>R8</td><td>Battery kept 3.5–4.1 V and below 45 °C while charging; electronics shaded</td><td>Band control test</td></tr>
+<tr><td>R9</td><td>Hardware cost ≤ $75</td><td>Bill of materials</td></tr>
+</table>
+<aside>Each requirement has a number and a way to verify it, so the final report can show a pass or fail for each.</aside>
+</section>

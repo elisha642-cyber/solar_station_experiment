@@ -1,0 +1,17 @@
+<section id="testplan">
+<div class="head">
+<p class="eyebrow">Test plan</p>
+<h2>Six experiments, each tied to a question</h2>
+</div>
+<table class="tbl small-t">
+<tr><th style="width:6%">ID</th><th style="width:22%">Experiment</th><th style="width:44%">Conditions</th><th style="width:14%">Duration</th><th style="width:14%">Answers</th></tr>
+<tr><td>E0</td><td>Calibration</td><td>Sensors vs UT139C; every panel on the tracer for k</td><td>1 day</td><td>R2, R3</td></tr>
+<tr><td>E1</td><td>Temperature</td><td>Room held at 18, 22, 26 and 30 °C with the AC; sweeps every 5 min</td><td>4 sunny days</td><td>Q1, H1</td></tr>
+<tr><td>E2</td><td>MPPT tracking</td><td>A vs B through natural changes in light at the window</td><td>5 days</td><td>Q2, H2</td></tr>
+<tr><td>E3</td><td>No-MPPT baseline</td><td>C vs B, running alongside E2</td><td>same days</td><td>H3</td></tr>
+<tr><td>E4</td><td>Charger efficiency</td><td>Light stepped with layers of shade cloth</td><td>1 day</td><td>Q3, H4</td></tr>
+<tr><td>E5</td><td>Energy budget</td><td>Full 24 h runs, band control on</td><td>3 days</td><td>Q4</td></tr>
+</table>
+<p class="small">Every run records date, tilt, weather and the firmware version. Raw files are named by date and experiment ID.</p>
+<aside>Indoors, the AC turns temperature into a controlled variable. Sun through the glass still heats the panels above the room air, so the logged value is the panel sensor, not the AC setpoint. A summer outdoor run can extend the range later.</aside>
+</section>

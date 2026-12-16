@@ -1,0 +1,42 @@
+<section id="architecture" style="gap:32px">
+<div class="head">
+<p class="eyebrow">System architecture</p>
+<h2>Four panels side by side, five measurement channels</h2>
+</div>
+<div class="flow">
+<p class="rowlabel">Light</p>
+<div class="node" style="--i:0"><p>Reference panel</p><p class="sub">light meter</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="node" style="--i:1"><p>INA219 #1</p><p class="sub">shorted → I_sc</p></div>
+</div>
+<div class="flow">
+<p class="rowlabel">Path A</p>
+<div class="node key" style="--i:2"><p>Panel A</p><p class="sub">real system</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="node" style="--i:3"><p>INA219 #2</p><p class="sub">panel power</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="node key" style="--i:4"><p>CN3791</p><p class="sub">fixed-V MPPT</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="node" style="--i:5"><p>INA219 #3</p><p class="sub">battery in/out</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="node" style="--i:6"><p>18650 battery</p><p class="sub">+ Pico + relay load</p></div>
+</div>
+<div class="flow">
+<p class="rowlabel">Path B</p>
+<div class="node warm" style="--i:7"><p>Panel B</p><p class="sub">available power</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="node" style="--i:8"><p>INA219 #5</p><p class="sub">own I2C bus</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="node warm" style="--i:9"><p>MOSFET e-load</p><p class="sub">I-V sweep / 5 min</p></div>
+</div>
+<div class="flow">
+<p class="rowlabel">Path C</p>
+<div class="node" style="--i:10"><p>Panel C</p><p class="sub">no-MPPT baseline</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="node" style="--i:11"><p>INA219 #4</p><p class="sub">panel power</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="node" style="--i:12"><p>22 Ω fixed load</p><p class="sub">10 × 220 Ω parallel</p></div>
+</div>
+<p class="small">All channels → I2C → Raspberry Pi Pico 2 WH. Indoor bench behind a window; room temperature set with the AC. One DS18B20 on panel B’s back, AHT20 for room air. All grounds common.</p>
+<aside>Panels A, B and C see the same sun at the same tilt. A is the real system, B shows what was available, C shows what no MPPT at all would give. The reference panel gives a continuous light reading between sweeps.</aside>
+</section>

@@ -1,0 +1,18 @@
+# PlatformIO
+.pio/
+.vscode/
+
+# LTspice / ngspice outputs (regenerate by running the sim)
+*.raw
+*.log
+*.net
+*.op.raw
+
+# Python
+__pycache__/
+*.pyc
+
+# Large media: link videos (YouTube / GitHub Release) instead of committing them
+*.mp4
+*.mov
+*.mkv

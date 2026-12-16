@@ -1,0 +1,18 @@
+<section id="decisions">
+<div class="head">
+<p class="eyebrow">Decision log</p>
+<h2>Eight design decisions and why</h2>
+</div>
+<table class="tbl small-t">
+<tr><th style="width:7%">ID</th><th style="width:38%">Decision</th><th style="width:55%">Reason</th></tr>
+<tr><td>D1</td><td>Pico 2 WH as controller</td><td>Two I2C buses, two cores, WiFi; Uno has one bus, no WiFi</td></tr>
+<tr><td>D2</td><td>Reference panel as light meter</td><td>Same cells as the test panels; ALS-PT19 saturates in sun</td></tr>
+<tr><td>D3</td><td>MOSFET I-V tracer for panel B</td><td>Only way to measure the true maximum at every light level</td></tr>
+<tr><td>D4</td><td>Tracer on its own bus and core</td><td>Sweeps never pause the 1 Hz telemetry</td></tr>
+<tr><td>D5</td><td>Fixed 22 Ω on panel C</td><td>Shows what MPPT is worth; uses owned resistors</td></tr>
+<tr><td>D6</td><td>Battery held at 3.5–4.1 V by a relay load</td><td>Keeps the charger in MPPT mode, never in CV</td></tr>
+<tr><td>D7</td><td>Live stack + raw CSV archive</td><td>Demo-ready dashboard; analysis stays reproducible</td></tr>
+<tr><td>D8</td><td>Indoor window bench, room temperature from the AC</td><td>Repeatable temperature steps in winter; glass effect normalised by the reference panel</td></tr>
+</table>
+<aside>Each decision lists the alternative that lost. Reviewers often care more about these trade-offs than about the final design.</aside>
+</section>

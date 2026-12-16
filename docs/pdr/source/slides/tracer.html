@@ -1,0 +1,33 @@
+<section id="tracer" class="alt">
+<div class="head">
+<p class="eyebrow">Panel B’s load: the I-V tracer</p>
+<h2>A MOSFET works as a variable resistor the Pico can sweep</h2>
+</div>
+<div class="split">
+<div class="col">
+<h3>Circuit</h3>
+<table class="tbl small-t">
+<tr><th style="width:50%">From</th><th style="width:50%">To</th></tr>
+<tr><td>Panel B +</td><td>INA219 #5 VIN+</td></tr>
+<tr><td>INA219 #5 VIN−</td><td>MOSFET drain</td></tr>
+<tr><td>MOSFET source</td><td>GND</td></tr>
+<tr><td>Pico GP6 (PWM, 100 kHz)</td><td>10 kΩ → gate</td></tr>
+<tr><td>Gate</td><td>1 µF to GND (smooths PWM)</td></tr>
+<tr><td>Gate</td><td>100 kΩ to GND (off at reset)</td></tr>
+</table>
+<p class="small">IRLZ44N logic-level N-MOSFET, TO-220, fully on at a 3.3 V gate. Firmware finds the gate threshold first and spends the 100 steps in that narrow window.</p>
+</div>
+<div class="col">
+<h3>One sweep, about 4 s</h3>
+<ol class="body" style="margin:0;padding-left:40px">
+<li>Gate at 0 V: MOSFET off, panel at open circuit (V_oc).</li>
+<li>Raise the gate voltage in 100 steps; wait 30 ms each.</li>
+<li>At each step the INA219 reads V and I.</li>
+<li>End near short circuit (I_sc); gate back to 0 V.</li>
+<li>P_max = highest V × I; reject the sweep if the light moved &gt; 2%.</li>
+</ol>
+<p class="small">Between sweeps panel B rests at open circuit, so V_oc is logged all the time. The MOSFET dissipates ≤ 1.5 W for seconds only: no heatsink.</p>
+</div>
+</div>
+<aside>Why the RC filter: the Pico has no analog output. A fast PWM through 10 kΩ and 1 µF becomes a smooth voltage, with a 10 ms time constant, so each step settles well within 30 ms. The INA219 measures what really flows, so the MOSFET does not need to be precise.</aside>
+</section>

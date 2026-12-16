@@ -1,0 +1,55 @@
+* ============================================================
+* solar_models.lib : models for the solar LED test bench
+* Works in LTspice (and ngspice). Starting values are GUESSES:
+* calibrate them with real measurements (see ../README.md).
+* ============================================================
+
+* ---------- 6V 1.5W mini solar panel (single-diode model) ----------
+* Pins: P (+), N (-), G = light level as a VOLTAGE (1 V = full sun ~1000 W/m2)
+* Param TC = cell temperature (degC, default 25)
+* Iph = G * ISC  -> light makes current
+* D   = the 12 silicon cells in series (one diode with N = 1.3 * 12)
+* RS  = series resistance (wires, contacts), RSH = leakage
+.subckt PANEL P N G params: ISC=0.28 RS=0.8 RSH=1000 TC=25
+B_ph N X I=max(V(G),0)*{ISC}
+D_cells X N DPV12 temp={TC}
+R_sh X N {RSH}
+R_s X P {RS}
+.model DPV12 D(Is=5e-9 N=15.6 EG=13.32 XTI=36 Tnom=25)
+* Is/N chosen so Voc ~7.2V at full sun. Change N (=1.3*cells) and Is to fit.
+* TC = panel (cell) temperature in degC.
+* Temperature: one diode stands for 12 cells in series, so the silicon band gap
+* EG (1.11 eV) and XTI (3) are multiplied by 12. Without that, SPICE treats it as
+* ONE cell and Voc wrongly RISES with heat. With it: about -24 mV/degC
+* (-0.33 %/degC), matching real silicon panels.
+.ends PANEL
+
+* ---------- CN3791 MPPT charger, simple behavioural (averaged buck) ----------
+* Not a transistor-level model: it reproduces the two things the chip does:
+*  1) CV mode : output held at VCV (4.2V) while the panel has enough power
+*  2) MPPT    : when the panel is overloaded, it lowers the output so the
+*               panel voltage never drops below VMPPT
+* Pins: IN (panel +), OUT (BAT +), GND
+.subckt CN3791 IN OUT GND params: VMPPT=5.4 VCV=4.2 EFF=0.9 KP=5 ROUT=0.2
+C_in IN GND 22u
+* MPPT controller: 0..1, falls when panel voltage approaches VMPPT
+B_mp mpr GND V=min(max({KP}*(V(IN)-{VMPPT}),0),1)
+R_f mpr mp 1k
+C_f mp GND 10u
+* duty cycle = smaller of (CV duty, MPPT limit)
+B_d d GND V=max(min(min(V(mp),{VCV}/max(V(IN),0.1)),1),0)
+* averaged switch: output side
+B_sw sw GND V=V(d)*V(IN)
+R_out sw OUT {ROUT}
+C_out OUT GND 10u
+* input side: power drawn from the panel = output power / efficiency
+B_in IN GND I=V(d)*max((V(sw)-V(OUT))/{ROUT},0)/{EFF}
+.ends CN3791
+
+* ---------- LED models (approximate, 5mm kit LEDs) ----------
+* Calibrate: measure Vf at a known current with the INA219 + multimeter.
+.model LED_RED    D(Is=1.5e-17 N=2.0 Rs=5)
+.model LED_YELLOW D(Is=6e-18   N=2.0 Rs=5)
+.model LED_GREEN  D(Is=1e-19   N=2.2 Rs=5)
+.model LED_BLUE   D(Is=1.1e-18 N=3.0 Rs=5)
+.model LED_WHITE  D(Is=1.1e-18 N=3.0 Rs=5)

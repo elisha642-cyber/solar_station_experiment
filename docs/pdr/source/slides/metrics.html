@@ -1,0 +1,16 @@
+<section id="metrics" class="alt">
+<div class="head">
+<p class="eyebrow">Success metrics</p>
+<h2>Five numbers the results are judged by</h2>
+</div>
+<div class="cards">
+<div class="card compact" style="--i:0"><p class="label">Tracking efficiency</p><p class="formula">η_T = P_A,in ÷ (k_A · P_max,B)</p><p class="txt">How much of the available power the CN3791 actually draws from the panel.</p></div>
+<div class="card compact" style="--i:1"><p class="label">No-MPPT efficiency</p><p class="formula">η_R = P_C ÷ (k_C · P_max,B)</p><p class="txt">The same, for a panel on a fixed resistor: the baseline the charger must beat.</p></div>
+<div class="card compact" style="--i:2"><p class="label">Charger efficiency</p><p class="formula">η_C = P_out ÷ P_A,in</p><p class="txt">Power out of the CN3791 (battery + loads) over power into it.</p></div>
+</div>
+<div class="cards two">
+<div class="card compact" style="--i:3"><p class="label">Temperature coefficients</p><p class="txt">Slopes of V_oc, V_mpp and P_max against panel temperature, at equal light (%/°C), from a linear fit with its confidence interval.</p></div>
+<div class="card compact" style="--i:4"><p class="label">Daily energy budget</p><p class="txt">Wh at each stage: rated → after temperature → after tracking → after conversion → into the battery.</p></div>
+</div>
+<aside>k_A and k_C correct for small differences between “identical” panels: on calibration day every panel is swept on the I-V tracer under the same sun, and k is its P_max divided by panel B’s.</aside>
+</section>

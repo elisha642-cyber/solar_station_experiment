@@ -1,0 +1,17 @@
+<section id="calibration" class="alt">
+<div class="head">
+<p class="eyebrow">Verification · calibration</p>
+<h2>Every number gets an uncertainty</h2>
+</div>
+<table class="tbl small-t">
+<tr><th style="width:18%">Quantity</th><th style="width:22%">Sensor</th><th style="width:16%">Before</th><th style="width:14%">Target</th><th style="width:30%">How</th></tr>
+<tr><td>Current</td><td>INA219, 0.1 Ω shunt</td><td>≈ ±1.5%</td><td>±1%</td><td>Gain per board vs UT139C at 50, 150, 280 mA</td></tr>
+<tr><td>Voltage</td><td>INA219 bus</td><td>≈ ±1%</td><td>±0.5%</td><td>Offset and gain vs UT139C</td></tr>
+<tr><td>Panel temp</td><td>DS18B20 (one)</td><td>±0.5 °C</td><td>±0.3 °C</td><td>Ice water and room-temperature water</td></tr>
+<tr><td>Air temp</td><td>AHT20</td><td>±0.3 °C</td><td>±0.3 °C</td><td>Cross-check beside the DS18B20s</td></tr>
+<tr><td>Light</td><td>Reference I_sc</td><td>relative</td><td>±2%</td><td>Reported as % of 0.28 A, not W/m²</td></tr>
+<tr><td>Panel match</td><td>Tracer on A, B, C</td><td>few %</td><td>±1%</td><td>Calibration day: k factors</td></tr>
+</table>
+<p class="small">Reference: UNI-T UT139C, 6000 counts; DC voltage ±(0.5% + 2 digits), DC mA ±(0.7% + 2 digits) per the UNI-T specification. Known limits: one sensor on panel B, the panel whose I-V curves are fitted against temperature, stands for all four panels; a sensor on the back reads a few °C below the cells. All stated in the report.</p>
+<aside>The “Before” column is a rough estimate from typical module and datasheet values; the calibration itself will replace it with measured numbers.</aside>
+</section>

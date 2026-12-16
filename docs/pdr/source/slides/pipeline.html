@@ -1,0 +1,36 @@
+<section id="pipeline" class="dark" style="gap:40px">
+<div class="head">
+<p class="eyebrow">Data pipeline</p>
+<h2>Live view for the demo, raw archive for the analysis</h2>
+</div>
+<div class="flow">
+<p class="rowlabel" style="color:#E9A23B">Live</p>
+<div class="node" style="--i:0"><p>Pico firmware</p><p class="sub">1 Hz + sweeps</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C7D1DB"></x-shape>
+<div class="node" style="--i:1"><p>MQTT</p><p class="sub">JSON over WiFi</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C7D1DB"></x-shape>
+<div class="node" style="--i:2"><p>Mosquitto</p><p class="sub">broker</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C7D1DB"></x-shape>
+<div class="node" style="--i:3"><p>InfluxDB</p><p class="sub">via Telegraf</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C7D1DB"></x-shape>
+<div class="node key" style="--i:4"><p>Grafana</p><p class="sub">live dashboard</p></div>
+</div>
+<div class="flow">
+<p class="rowlabel" style="color:#E9A23B">Archive</p>
+<div class="node" style="--i:5"><p>Python logger</p><p class="sub">subscribes</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C7D1DB"></x-shape>
+<div class="node" style="--i:6"><p>Raw CSV</p><p class="sub">never edited</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C7D1DB"></x-shape>
+<div class="node" style="--i:7"><p>Jupyter</p><p class="sub">QA + calibration</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C7D1DB"></x-shape>
+<div class="node" style="--i:8"><p>Metrics</p><p class="sub">η, %/°C, Wh</p></div>
+<x-shape kind="arrow-right" class="arr" style="background:#C7D1DB"></x-shape>
+<div class="node key" style="--i:9"><p>Report</p><p class="sub">README + figures</p></div>
+</div>
+<div class="cards">
+<div class="card compact" style="--i:10"><p class="label">Rates</p><p class="txt">Telemetry 1 Hz, about 20 values. One I-V sweep every 5 min, 100 points. Timestamps from NTP.</p></div>
+<div class="card compact" style="--i:11"><p class="label">Quality flags</p><p class="txt">Light moved during sweep · charger in CV mode · sensor dropout. Flagged, never deleted.</p></div>
+<div class="card compact" style="--i:12"><p class="label">Phase 1 fallback</p><p class="txt">USB serial straight into the Python logger: the same CSV, no WiFi needed.</p></div>
+</div>
+<aside>Docker on the laptop runs Mosquitto, Telegraf, InfluxDB and Grafana. Calibration constants live in one YAML file that the notebooks apply, so the raw data stays untouched and every figure can be rebuilt.</aside>
+</section>

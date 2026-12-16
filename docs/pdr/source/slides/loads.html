@@ -1,0 +1,20 @@
+<section id="loads">
+<div class="head">
+<p class="eyebrow">Trade study</p>
+<h2>Why a sweep, and not a fixed resistor</h2>
+</div>
+<div class="cards">
+<div class="card compact" style="--i:0"><p class="label">Full sun</p><p class="num">23 Ω</p><p class="txt">best load resistance</p></div>
+<div class="card compact" style="--i:1"><p class="label">Half sun</p><p class="num">45 Ω</p><p class="txt">best load resistance</p></div>
+<div class="card compact" style="--i:2"><p class="label">20% sun</p><p class="num">112 Ω</p><p class="txt">best load resistance</p></div>
+</div>
+<table class="tbl small-t">
+<tr><th style="width:28%">Option for panel B</th><th style="width:42%">What it gives</th><th style="width:30%">Verdict</th></tr>
+<tr><td>Open circuit</td><td>V_oc only, no power</td><td>Not enough</td></tr>
+<tr><td>Fixed resistor</td><td>Max power at one light level only</td><td>Used as baseline (panel C)</td></tr>
+<tr><td>Resistors switched by relays</td><td>A few points of the curve; slow, noisy</td><td>Rejected</td></tr>
+<tr><td>Capacitor charge sweep</td><td>Full curve in ~0.1 s: too fast for the INA219</td><td>Rejected</td></tr>
+<tr class="hl"><td><b>MOSFET electronic load</b></td><td>Full curve, 100 points, ~4 s, ≈ $2</td><td><b>Chosen</b></td></tr>
+</table>
+<aside>The best load resistance changes five-fold between full sun and 20% sun (model values at 25 °C), so any fixed resistor is wrong most of the day. That is exactly why chargers have MPPT, and why measuring “available power” needs a sweep.</aside>
+</section>

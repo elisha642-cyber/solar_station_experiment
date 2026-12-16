@@ -1,0 +1,21 @@
+<section id="hypotheses" class="alt">
+<div class="head">
+<p class="eyebrow">Predictions, written before measuring</p>
+<h2>The model says a fixed setpoint fails when the panel is hot and the light is weak</h2>
+</div>
+<table class="tbl small-t">
+<tr><th style="width:24%">Panel temp, sun</th><th style="width:19%">Best voltage</th><th style="width:19%">Max power</th><th style="width:19%">Power at 5.4 V</th><th style="width:19%">Lost</th></tr>
+<tr><td>25 °C, 100%</td><td>5.84 V</td><td>1.50 W</td><td>1.45 W</td><td>3%</td></tr>
+<tr><td>45 °C, 100%</td><td>5.36 V</td><td>1.36 W</td><td>1.36 W</td><td>0%</td></tr>
+<tr><td>45 °C, 20%</td><td>4.80 V</td><td>0.23 W</td><td>0.19 W</td><td>16%</td></tr>
+<tr class="hl"><td>60 °C, 50% · model only</td><td>4.78 V</td><td>0.59 W</td><td>0.49 W</td><td><b>17%</b></td></tr>
+<tr class="hl"><td>70 °C, 50% · model only</td><td>4.53 V</td><td>0.56 W</td><td>0.33 W</td><td><b>40%</b></td></tr>
+</table>
+<div class="cards four">
+<div class="card compact" style="--i:0"><p class="label">H1</p><p class="txt">Best voltage falls ≈ −24 mV/°C</p></div>
+<div class="card compact" style="--i:1"><p class="label">H2</p><p class="txt">Fixed 5.4 V loses ~16% at 45 °C in 20% sun</p></div>
+<div class="card compact" style="--i:2"><p class="label">H3</p><p class="txt">No MPPT (fixed 22 Ω) loses ~40% at half sun</p></div>
+<div class="card compact" style="--i:3"><p class="label">H4</p><p class="txt">Charger efficiency 85–90%, lower at low power</p></div>
+</div>
+<aside>Numbers from the LTspice/ngspice single-diode panel model, temperature-corrected, not yet calibrated. Writing them down before testing makes the comparison honest. The 5.4 V setpoint is an assumption: measuring the real one is the first task. The bench is indoors behind a window, so panels are expected to reach roughly 20–45 °C; the 60 and 70 °C rows stay model-only predictions for a later summer test.</aside>
+</section>

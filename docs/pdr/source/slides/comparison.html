@@ -1,0 +1,13 @@
+<section id="comparison" class="dark">
+<div class="head">
+<p class="eyebrow">How “with” and “without” the CN3791 are compared</p>
+<h2>Same sun, same tilt, three panels, three ways</h2>
+</div>
+<div class="cards">
+<div class="card" style="--i:0"><p class="label">Panel A · with CN3791</p><h3>What the charger harvests</h3><p class="txt">Its fixed-voltage MPPT picks the operating point. INA219 #2 measures the power it takes from the panel.</p></div>
+<div class="card" style="--i:1"><p class="label">Panel B · I-V tracer</p><h3>What was available</h3><p class="txt">An electronic load sweeps the whole I-V curve every 5 min. The highest V × I on the curve is the true maximum.</p></div>
+<div class="card" style="--i:2"><p class="label">Panel C · fixed 22 Ω</p><h3>What no MPPT gives</h3><p class="txt">A plain resistor, matched to full sun at 25 °C. Its loss grows as the light drops: the baseline.</p></div>
+</div>
+<p class="body">Panels differ by a few percent, so calibration day measures each one on the tracer under the same sun. Every result is then corrected by its factor k, so a better panel is not mistaken for better tracking.</p>
+<aside>This answers the main design question: you cannot measure “without the charger” on the same panel at the same moment, so a twin panel measures the available power while panel A runs the real charger.</aside>
+</section>

@@ -1,0 +1,34 @@
+<section id="rawdata" class="alt">
+<div class="head">
+<p class="eyebrow">Data format</p>
+<h2>Raw data: what every reading records</h2>
+</div>
+<div class="split">
+<div class="col">
+<table class="tbl small-t">
+<tr><th style="width:46%">Every second</th><th style="width:18%">Unit</th><th style="width:36%">Source</th></tr>
+<tr><td>ts_utc, seq</td><td>time, count</td><td>Pico, NTP clock</td></tr>
+<tr><td>ch_vbus</td><td>V</td><td>INA219 × 5</td></tr>
+<tr><td>ch_vshunt</td><td>mV</td><td>INA219 × 5</td></tr>
+<tr><td>ch_ovf</td><td>0 / 1</td><td>INA219 × 5</td></tr>
+<tr><td>panelB_temp</td><td>°C</td><td>DS18B20</td></tr>
+<tr><td>air_temp</td><td>°C</td><td>AHT20</td></tr>
+<tr><td>air_rh</td><td>%RH</td><td>AHT20</td></tr>
+<tr><td>relay_on, fw</td><td>0 / 1, text</td><td>Pico</td></tr>
+</table>
+</div>
+<div class="col">
+<table class="tbl small-t">
+<tr><th style="width:46%">Every sweep</th><th style="width:18%">Unit</th><th style="width:36%">Source</th></tr>
+<tr><td>sweep_id, start, end</td><td>id, time</td><td>Pico</td></tr>
+<tr><td>panelB_temp</td><td>°C</td><td>DS18B20</td></tr>
+<tr><td>ref_isc start, end</td><td>mV shunt</td><td>INA219 #1</td></tr>
+<tr><td>light_change, valid</td><td>%, 0 / 1</td><td>Pico</td></tr>
+<tr><td>100 × step, gate_pwm</td><td>count</td><td>Pico PWM</td></tr>
+<tr><td>100 × vbus, vshunt</td><td>V, mV</td><td>INA219 #5</td></tr>
+</table>
+</div>
+</div>
+<p class="small">ch = ref, a, bat, c, b (22 values per second). Only raw register values are logged; current = vshunt ÷ 0.1 Ω × calibration gain, panel voltage = vbus + vshunt and power = V × I are computed in the notebooks, so a better calibration can be applied later without re-measuring.</p>
+<aside>Logging the INA219’s raw shunt and bus voltages instead of its computed current and power means every number can be recalculated with the final calibration. The overflow bit flags readings beyond the chip’s range.</aside>
+</section>

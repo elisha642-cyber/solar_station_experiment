@@ -1,0 +1,19 @@
+* solar_station.cir : same circuit as solar_station.asc (for ngspice or LTspice netlist)
+.include solar_models.lib
+.param TA=45 TB=25 VB=3.8 LOAD=0
+VSUN sun 0 1
+XREF ref 0 sun PANEL TC={TA}
+RS1 ref 0 0.1
+XA pv_a 0 sun PANEL TC={TA}
+RS2 pv_a cn_in 0.1
+XCN cn_in bat_node 0 CN3791 VMPPT=5.4
+RS3 bat_node bat_p 0.1
+RINT bat_p bat_v 0.15
+VBAT bat_v 0 {VB}
+RLOAD bat_node 0 {if(LOAD,10,1G)}
+RPICO bat_node 0 100
+XB pv_b 0 sun PANEL TC={TB}
+RS5 pv_b b_out 0.1
+RINA b_out 0 1Meg
+.dc VSUN 0.02 1 0.01
+.end

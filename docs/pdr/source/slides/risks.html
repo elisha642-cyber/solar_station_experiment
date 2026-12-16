@@ -1,0 +1,19 @@
+<section id="risks" class="alt">
+<div class="head">
+<p class="eyebrow">Risks</p>
+<h2>What could spoil the data</h2>
+</div>
+<table class="tbl small-t">
+<tr><th style="width:30%">Risk</th><th style="width:12%">Impact</th><th style="width:58%">Mitigation</th></tr>
+<tr><td>Window frame shades a panel</td><td>High</td><td>Mark the lit area; equal I_sc on calibration day</td></tr>
+<tr><td>Glass cuts light and heat</td><td>Medium</td><td>Normalise by the reference panel; report results as “behind glass”</td></tr>
+<tr><td>One sensor for all panels</td><td>Medium</td><td>Sensor on panel B (the curves we fit); spot-check others</td></tr>
+<tr><td>Light changes during a sweep</td><td>Medium</td><td>Reference panel check rejects the sweep above 2%</td></tr>
+<tr><td>Panel mismatch looks like tracking</td><td>High</td><td>k factors on calibration day; swap A and B at the end to check</td></tr>
+<tr><td>CN3791 setpoint not 5.4 V</td><td>Medium</td><td>Measure it first; log panel A’s voltage all the time</td></tr>
+<tr><td>INA219 errors add up</td><td>Medium</td><td>Calibrate each board; check the energy balance closes</td></tr>
+<tr><td>WiFi drops</td><td>Low</td><td>Buffer on the Pico; USB logger as fallback</td></tr>
+<tr><td>Battery overheats or over-discharges</td><td>High</td><td>Protected cells, shaded box, 3.5–4.1 V band control</td></tr>
+</table>
+<aside>The two high-impact data risks, window shadows and panel mismatch, are both caught on calibration day before any real data is collected.</aside>
+</section>

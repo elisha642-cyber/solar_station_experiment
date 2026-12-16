@@ -1,0 +1,20 @@
+<section id="sensors" class="alt">
+<div class="head">
+<p class="eyebrow">Interfaces</p>
+<h2>Address and pin map, no clashes</h2>
+</div>
+<table class="tbl small-t">
+<tr><th style="width:26%">Device</th><th style="width:26%">Bus / pin</th><th style="width:18%">Address</th><th style="width:30%">Measures</th></tr>
+<tr><td>INA219 #1</td><td>I2C0 (GP4/GP5)</td><td>0x40</td><td>Reference panel I_sc</td></tr>
+<tr><td>INA219 #2</td><td>I2C0</td><td>0x41 (A0)</td><td>Panel A → CN3791</td></tr>
+<tr><td>INA219 #3</td><td>I2C0</td><td>0x44 (A1)</td><td>Battery net current</td></tr>
+<tr><td>INA219 #4</td><td>I2C0</td><td>0x45 (A0+A1)</td><td>Panel C → 22 Ω</td></tr>
+<tr><td>AHT20</td><td>I2C0</td><td>0x38</td><td>Air temp, humidity</td></tr>
+<tr><td>INA219 #5</td><td>I2C1 (GP2/GP3)</td><td>0x40</td><td>Panel B sweeps</td></tr>
+<tr><td>DS18B20</td><td>1-Wire GP22</td><td>64-bit ID</td><td>Panel B back</td></tr>
+<tr><td>MOSFET gate</td><td>GP6 PWM</td><td>–</td><td>Tracer control</td></tr>
+<tr><td>Relay (band load)</td><td>GP15</td><td>–</td><td>10 Ω on/off</td></tr>
+</table>
+<p class="small">INA219 #5 has its own bus and the Pico’s second core runs the sweep, so 1 Hz telemetry never pauses.</p>
+<aside>Address pads are soldered: A0 for 0x41, A1 for 0x44, both for 0x45. The INA219 allows only four addresses per bus, which is why the fifth sits on the Pico’s second I2C bus.</aside>
+</section>
