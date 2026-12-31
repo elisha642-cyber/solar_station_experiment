@@ -10,14 +10,19 @@
 * Iph = G * ISC  -> light makes current
 * D   = the 12 silicon cells in series (one diode with N = 1.3 * 12)
 * RS  = series resistance (wires, contacts), RSH = leakage
-.subckt PANEL P N G params: ISC=0.28 RS=0.8 RSH=1000 TC=25
+.subckt PANEL P N G params: ISC=0.28 I0=5e-9 NID=15.6 RS=0.8 RSH=1000 TC=25
+* The five parameters of the single-diode model (all can be set per panel):
+*  ISC = light current at full sun, A (Iph = G * ISC)
+*  I0  = diode saturation current, A (with NID sets Voc)
+*  NID = diode ideality x cells in series (1.3 x 12 = 15.6)
+*  RS  = series resistance, ohm (wires, contacts)
+*  RSH = shunt resistance, ohm (leakage)
+* TC = panel (cell) temperature in degC.
 B_ph N X I=max(V(G),0)*{ISC}
 D_cells X N DPV12 temp={TC}
 R_sh X N {RSH}
 R_s X P {RS}
-.model DPV12 D(Is=5e-9 N=15.6 EG=13.32 XTI=36 Tnom=25)
-* Is/N chosen so Voc ~7.2V at full sun. Change N (=1.3*cells) and Is to fit.
-* TC = panel (cell) temperature in degC.
+.model DPV12 D(Is={I0} N={NID} EG=13.32 XTI=36 Tnom=25)
 * Temperature: one diode stands for 12 cells in series, so the silicon band gap
 * EG (1.11 eV) and XTI (3) are multiplied by 12. Without that, SPICE treats it as
 * ONE cell and Voc wrongly RISES with heat. With it: about -24 mV/degC

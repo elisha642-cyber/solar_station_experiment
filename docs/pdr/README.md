@@ -1,5 +1,8 @@
 # Solar station: Preliminary Design Review (PDR)
 
+> **Rev A, the original scope.** After the first data the project was re-scoped from the
+> charger to the panels themselves (model vs real, and heat). See [the main README](../../README.md).
+
 **[solar-station-PDR.pdf](solar-station-PDR.pdf)**: 19 slides, December 2026.
 
 The question, hypotheses (from the LTspice model), requirements R1–R9, success
@@ -17,4 +20,4 @@ To rebuild the PDF after editing the slides (needs Node + Playwright):
 ## Related
 - Model: [sim/](../../sim/)
 - Calibration (first results 2026-12-16): [calibration/](../../calibration/)
-- Plan and notes: [docs/plan.md](../plan.md)
+- Plan and notes: [the main README](../../README.md)

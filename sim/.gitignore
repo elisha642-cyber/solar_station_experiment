@@ -1,0 +1,7 @@
+# LTspice outputs: regenerated on every run
+*.raw
+*.log
+*.net
+*.plt
+*.op.raw
+__pycache__/
